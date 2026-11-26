@@ -55,6 +55,7 @@ Rules and guidelines for working on this Xcode project.
 - Minimize changes to `project.pbxproj`; only edit when necessary for new files or resources.
 - Prefer adding assets to asset catalogs and referencing them by name in SwiftUI.
 - Do not change code signing, bundle identifiers, or build settings unless explicitly requested.
+- Use repeatable UI tests or scripts for App Store captures instead of driving the simulator manually. Keep framed screenshots in the existing Screenshot Studio project; preserve unrelated locales and platforms when updating it.
 
 ## Safety checks
 - Avoid force unwraps and unsafe casts; prefer optional handling and safe casting unless there is an established, justified local pattern.

@@ -64,6 +64,8 @@ struct TitleImportReviewRow: View {
         .foregroundStyle(selectionColor)
         .contentTransition(.symbolEffect(.automatic))
         .disabled(item.inclusionLocked)
+        .accessibilityIdentifier("title-import-include-\(item.id)")
+        .accessibilityAddTraits(item.isIncluded ? [.isSelected] : [])
     }
 
     @ViewBuilder

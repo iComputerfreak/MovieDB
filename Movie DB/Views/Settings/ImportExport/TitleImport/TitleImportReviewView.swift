@@ -54,6 +54,7 @@ struct TitleImportReviewView: View {
                         action: workflow.prepareForImport
                     )
                     .disabled(workflow.includedCount == 0)
+                    .accessibilityIdentifier("title-import-review-continue")
                 }
             }
         }

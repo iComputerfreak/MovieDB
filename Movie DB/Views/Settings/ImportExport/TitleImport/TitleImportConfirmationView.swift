@@ -50,6 +50,7 @@ struct TitleImportConfirmationView: View {
                     role: .legacyConfirm,
                     action: workflow.startImport
                 )
+                .accessibilityIdentifier("title-import-confirm")
             }
         }
     }

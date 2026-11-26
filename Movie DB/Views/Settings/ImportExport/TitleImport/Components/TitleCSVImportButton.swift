@@ -18,6 +18,7 @@ struct TitleCSVImportButton: View {
                 tint: .teal
             )
         }
+        .accessibilityIdentifier("title-csv-import")
         .fileImporter(isPresented: $isPickingFile, allowedContentTypes: [.commaSeparatedText]) { result in
             do {
                 workflow = TitleImportWorkflow(fileURL: try result.get())
@@ -36,6 +37,20 @@ struct TitleCSVImportButton: View {
            (MediaLibrary.shared.mediaCount() ?? 0) >= JFLiterals.nonProMediaLimit {
             config.isShowingProInfo = true
         } else {
+            #if DEBUG
+            if CommandLine.launchArguments.contains(.uiTesting),
+               let csv = ProcessInfo.processInfo.environment["MOVIE_DB_CAPTURE_CSV"] {
+                do {
+                    let fixture = TitleImportWorkflow(fileURL: .temporaryDirectory)
+                    fixture.preflight = try TitleImportCSVParser().parse(string: csv)
+                    fixture.stage = .preflight
+                    workflow = fixture
+                } catch {
+                    Logger.importExport.error("Invalid capture CSV: \(error, privacy: .public)")
+                }
+                return
+            }
+            #endif
             isPickingFile = true
         }
     }

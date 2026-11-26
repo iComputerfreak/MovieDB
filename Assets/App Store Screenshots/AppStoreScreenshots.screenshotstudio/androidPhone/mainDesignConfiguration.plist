@@ -60,6 +60,8 @@
 	<string>#0088FF</string>
 	<key>mobileBodySystemFontStyle</key>
 	<dict>
+		<key>design</key>
+		<string>default</string>
 		<key>name</key>
 		<string>Expanded Light</string>
 		<key>weight</key>
@@ -69,6 +71,8 @@
 	</dict>
 	<key>mobileTitleSystemFontStyle</key>
 	<dict>
+		<key>design</key>
+		<string>default</string>
 		<key>name</key>
 		<string>Expanded Bold</string>
 		<key>weight</key>

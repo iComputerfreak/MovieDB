@@ -65,6 +65,7 @@ struct TitleImportPreflightView: View {
                     Text(Strings.TitleImport.Preflight.start)
                 }
                 .disabled(!preflight.canStartResolution)
+                .accessibilityIdentifier("title-import-match")
             }
         }
     }

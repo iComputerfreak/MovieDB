@@ -9,15 +9,23 @@ studio_dir="$root_dir/Assets/App Store Screenshots/AppStoreScreenshots.screensho
 source_locales=("en-US" "de-DE" "fr-FR" "es-ES" "it-IT" "ja-JP" "ko-KR" "pl-PL" "pt-BR")
 studio_locales=("en-US" "de-DE" "fr-FR" "es-ES" "it" "ja" "ko" "pl" "pt-BR")
 
-iphone_screens=("01_Library" "03_Detail" "05_Lists" "07_ListConfiguration" "08_Settings")
+iphone_screens=("01_Library" "05_Lists" "08_Settings" "03_Detail" "07_ListConfiguration")
+iphone_marketing_screens=("01_Library" "06_WList" "" "03_Detail" "07_ListConfiguration")
 ipad_screens=("01_Detail" "04_WList" "05_ListConfiguration" "06_Settings")
 
 for locale_index in "${!source_locales[@]}"; do
     source_locale="${source_locales[$locale_index]}"
     studio_locale="${studio_locales[$locale_index]}"
 
-    for screen_index in "${!iphone_screens[@]}"; do
-        source="$screenshots_dir/$source_locale/iPhone 17 Pro Max-${iphone_screens[$screen_index]}.png"
+    screens=("${iphone_screens[@]}")
+    if [[ "$studio_locale" == "en-US" || "$studio_locale" == "de-DE" ]]; then
+        screens=("${iphone_marketing_screens[@]}")
+    fi
+
+    for screen_index in "${!screens[@]}"; do
+        # Preserve the CSV review image, which is captured by the marketing script.
+        [[ -n "${screens[$screen_index]}" ]] || continue
+        source="$screenshots_dir/$source_locale/iPhone 17 Pro Max-${screens[$screen_index]}.png"
         destination="$studio_dir/iphone/images/${studio_locale}_${screen_index}.jpeg"
         sips -s format jpeg "$source" --out "$destination" >/dev/null
     done

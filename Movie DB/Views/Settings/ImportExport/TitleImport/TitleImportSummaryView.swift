@@ -48,6 +48,7 @@ struct TitleImportSummaryView: View {
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button(Strings.TitleImport.Summary.finish, role: .legacyConfirm, action: finishAction)
+                    .accessibilityIdentifier("title-import-finish")
             }
         }
     }
